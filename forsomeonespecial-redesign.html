@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee9">
+<meta name="description" content="A little corner of the universe, made for someone special.">
+<title>For Someone Special ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf5ef;--paper:#fffaf6;--rose:#bd7180;--rose-dark:#8f4d5c;--blush:#efd4d2;--ink:#47383a;--muted:#8e7778;--gold:#b99a6b;--line:rgba(143,77,92,.18);--shadow:0 24px 70px rgba(91,53,57,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button,a{font:inherit}button{cursor:pointer}
+::selection{background:#e8c5c6;color:#513c40}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.petal{position:absolute;top:-35px;color:#c77e8b;opacity:.55;animation:fall linear forwards;filter:drop-shadow(0 2px 3px #fff8)}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+nav{position:fixed;z-index:10;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,6vw,80px);background:rgba(251,245,239,.78);backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:.3s}
+nav.scrolled{border-color:var(--line);box-shadow:0 8px 30px #6b40400b}
+.brand{font-family:"Great Vibes",cursive;font-size:28px;color:var(--rose-dark);text-decoration:none}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--rose-dark)}
+.music-toggle{border:1px solid var(--line);border-radius:50px;background:#fff8;padding:9px 14px;color:var(--rose-dark);font-size:11px}
+section{position:relative;padding:110px 22px;display:flex;align-items:center;justify-content:center}
+.hero{min-height:100svh;padding-top:130px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fffaf6 0,#f8eee9 55%,#f2e1dd 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #c99b9b38;border-radius:50%;width:min(75vw,760px);aspect-ratio:1;pointer-events:none}
+.hero:after{width:min(90vw,940px);border-color:#c99b9b20}
+.hero-inner{position:relative;z-index:1;max-width:850px;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:24px}
+.hero h1{font:clamp(66px,11vw,132px)/.92 "Great Vibes",cursive;color:var(--rose-dark);font-weight:400;text-shadow:0 8px 35px #b76c7a20}
+.hero-sub{max-width:480px;margin:25px auto 0;color:var(--muted);font:italic 22px/1.6 "Cormorant Garamond",serif}
+.hero-mark{margin:28px auto 0;color:var(--gold);font-size:20px;letter-spacing:12px}
+.primary-btn{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:15px 25px;border:1px solid var(--rose);border-radius:50px;background:var(--rose-dark);color:#fffaf6;text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 12px 30px #8f4d5c2c;transition:transform .25s,box-shadow .25s}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px #8f4d5c38}
+.scroll-note{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#a78b89}
+.scroll-note:after{content:"";display:block;width:1px;height:34px;background:#b88e8b;margin:12px auto 0}
+.section-wrap{width:min(100%,1000px);margin:auto}
+.section-head{text-align:center;margin-bottom:44px}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:13px}
+.section-head h2{font:clamp(40px,6vw,64px)/1.05 "Cormorant Garamond",serif;font-weight:500;color:var(--rose-dark)}
+.section-head p{margin:12px auto 0;max-width:490px;color:var(--muted);font:italic 19px/1.5 "Cormorant Garamond",serif}
+.letter-section{background:var(--paper)}
+.letter-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center}
+.letter-art{min-height:390px;border-radius:48% 48% 12px 12px;position:relative;overflow:hidden;background:linear-gradient(160deg,#e7c7c1,#b97881 65%,#80515b);display:grid;place-items:center;box-shadow:var(--shadow)}
+.letter-art:before,.letter-art:after{content:"";position:absolute;border:1px solid #fff7;border-radius:50%;width:75%;aspect-ratio:1}
+.letter-art:after{width:58%}
+.letter-art span{font:110px "Great Vibes",cursive;color:#fff2;position:absolute}
+.envelope{position:relative;z-index:1;width:190px;height:130px;border-radius:8px;background:#fff4e9;box-shadow:0 18px 35px #51343a35;display:grid;place-items:center;transition:transform .5s}
+.envelope:before{content:"";position:absolute;inset:0;background:#f1d8cf;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0}
+.seal{position:relative;z-index:2;width:43px;height:43px;border-radius:50%;background:var(--rose-dark);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 3px 9px #6c414155}
+.letter-art.opened .envelope{transform:translateY(-18px) rotate(-3deg)}
+.letter-copy{background:#fffdf9;border:1px solid var(--line);padding:clamp(26px,5vw,52px);box-shadow:var(--shadow);position:relative}
+.letter-copy:before{content:"";position:absolute;inset:9px;border:1px solid #c9a6a044;pointer-events:none}
+.letter-copy h3{font:42px "Great Vibes",cursive;color:var(--rose-dark);margin-bottom:18px}
+.letter-copy p{position:relative;color:#766466;font:19px/1.85 "Cormorant Garamond",serif}
+.letter-copy .signoff{font:34px "Great Vibes",cursive;color:var(--rose-dark);margin-top:20px}
+.open-letter{display:block;margin:24px auto 0;background:transparent;border:0;color:var(--rose-dark);font-size:10px;letter-spacing:2px;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+.hidden-note{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font:italic 18px/1.7 "Cormorant Garamond",serif;color:var(--rose-dark)}
+.hidden-note.visible{display:block;animation:fadeUp .7s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.gallery-section{background:#f3e6e1}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.memory{position:relative;background:#fffdf9;padding:10px 10px 42px;box-shadow:0 14px 35px #67474a18;transform:rotate(var(--tilt));transition:transform .35s,box-shadow .35s;cursor:zoom-in;grid-column:span 4}
+.memory:nth-child(2),.memory:nth-child(5){grid-column:span 5}
+.memory:nth-child(3),.memory:nth-child(4){grid-column:span 3}
+.memory:hover{transform:rotate(0) translateY(-8px);box-shadow:0 22px 45px #67474a28;z-index:2}
+.memory img{width:100%;height:245px;object-fit:cover;display:block;filter:saturate(.83)}
+.memory figcaption{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;font:italic 18px "Cormorant Garamond",serif;color:#80666a}
+.gallery-note{text-align:center;margin-top:32px;color:var(--muted);font:italic 20px "Cormorant Garamond",serif}
+.quote-section{min-height:440px;text-align:center;background:linear-gradient(145deg,#80515b,#a86c76 55%,#c58b8d);color:#fff8f2;overflow:hidden}
+.quote-section:before{content:"“";position:absolute;font:360px "Cormorant Garamond",serif;color:#fff1;top:-95px;left:8%}
+.quote-inner{position:relative;max-width:720px}
+.quote-inner p{font:clamp(30px,5vw,49px)/1.35 "Cormorant Garamond",serif}
+.quote-inner small{display:block;margin-top:26px;letter-spacing:3px;text-transform:uppercase;font-size:9px;color:#f8deda}
+.final-section{min-height:90svh;background:radial-gradient(ellipse at center,#fffaf6,#f4e5e0);text-align:center}
+.final-inner{max-width:680px}
+.final-heart{font-size:58px;color:var(--rose);display:inline-block;animation:heartbeat 1.8s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}36%{transform:scale(1.08)}}
+.final-inner h2{font:clamp(56px,9vw,96px)/1 "Great Vibes",cursive;color:var(--rose-dark);margin:20px 0}
+.final-inner p{font:italic 21px/1.7 "Cormorant Garamond",serif;color:var(--muted)}
+.surprise-btn{margin-top:30px;border:1px solid var(--rose);background:transparent;border-radius:50px;padding:14px 23px;color:var(--rose-dark);font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.25s}
+.surprise-btn:hover{background:var(--rose-dark);color:white}
+.final-reveal{display:none;margin:30px auto 0;max-width:520px;padding:26px;background:#fffaf6;border:1px solid var(--line);box-shadow:var(--shadow);font:italic 22px/1.6 "Cormorant Garamond",serif;color:var(--rose-dark)}
+.final-reveal.show{display:block;animation:fadeUp .8s ease}
+footer{background:#47383a;color:#f7e9e3;text-align:center;padding:34px 20px;font:italic 18px "Cormorant Garamond",serif}
+footer small{display:block;margin-top:9px;font:9px "DM Sans",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d3b5ae}
+.lightbox{position:fixed;inset:0;z-index:30;background:#24191bef;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:min(90vw,900px);max-height:82vh;object-fit:contain;box-shadow:0 20px 70px #0008}
+.lightbox button{position:absolute;top:22px;right:25px;border:1px solid #fff7;background:#fff1;color:white;border-radius:50%;width:42px;height:42px;font-size:22px}
+.reveal-on-scroll{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal-on-scroll.in-view{opacity:1;transform:translateY(0)}
+@media(max-width:760px){nav{padding:14px 18px}.nav-links{gap:12px}.nav-links a{font-size:9px;letter-spacing:1px}.music-toggle{font-size:9px;padding:8px 10px}.brand{font-size:24px}.letter-layout{grid-template-columns:1fr;gap:25px}.letter-art{min-height:260px}.gallery-grid{grid-template-columns:repeat(2,1fr)}.memory,.memory:nth-child(n){grid-column:span 1}.memory:nth-child(2){transform:translateY(22px) rotate(2deg)}.memory img{height:190px}.gallery-grid{row-gap:30px}.quote-section{min-height:360px}}
+@media(max-width:430px){.nav-links a:nth-child(2){display:none}.hero-sub{font-size:19px}.eyebrow{letter-spacing:2.5px}.memory{padding:7px 7px 34px}.memory img{height:155px}.memory figcaption{font-size:15px}.letter-copy p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-on-scroll{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<nav id="topnav">
+<a class="brand" href="#home">a little love note</a>
+<div class="nav-links"><a href="#letter">The letter</a><a href="#memories">Little things</a><a href="#forever">Always</a><button class="music-toggle" id="musicToggle" type="button" aria-label="Toggle gentle ambient sound">♫ Sound: off</button></div>
+</nav>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="eyebrow">A little something, made with love</div>
+<h1>Hey, Beautiful</h1>
+<p class="hero-sub">Some feelings are too lovely to keep tucked away. So I made you a little place among the stars.</p>
+<div class="hero-mark">✧ ♡ ✧</div>
+<a class="primary-btn" href="#letter">Step into our little world <span>♡</span></a>
+</div><div class="scroll-note">there is more below</div></section>
+<section class="letter-section" id="letter"><div class="section-wrap">
+<header class="section-head reveal-on-scroll"><div class="kicker">A note, just for you</div><h2>Words from my heart</h2><p>For the moments when I don't quite know how to say it out loud.</p></header>
+<div class="letter-layout">
+<div class="letter-art reveal-on-scroll" id="letterArt" aria-label="An illustrated sealed envelope"><span>♡</span><div class="envelope"><div class="seal">♥</div></div></div>
+<article class="letter-copy reveal-on-scroll"><h3>My Favorite Human</h3>
+<p>I don't know how you do it, but you make ordinary days feel extraordinary.<br><br>Your smile makes everything better. Your existence makes my world brighter. And if I had to choose again, I'd still choose you.<br><br>You're not just someone special in my life. You're my favorite part of it.<br><br>I hope you never forget how incredibly loved you are. ♡</p>
+<button class="open-letter" id="openLetter" type="button" aria-expanded="false">Open the little secret inside ↓</button>
+<div class="hidden-note" id="letterSecret">If the world ever feels a little too loud, I hope you remember there is someone quietly cheering for you, wishing you good things, and smiling just because you exist. ♡</div>
+<div class="signoff">With all my heart</div></article>
+</div></div></section>
+<section class="gallery-section" id="memories"><div class="section-wrap">
+<header class="section-head reveal-on-scroll"><div class="kicker">A scrapbook of soft things</div><h2>Our dreamy little world</h2><p>A few little views that feel like the warmth of your presence.</p></header>
+<div class="gallery-grid">
+<figure class="memory reveal-on-scroll" style="--tilt:-2deg"><img loading="lazy" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=900&auto=format&fit=crop&q=85" alt="Soft pink roses"><figcaption>Like a little poem</figcaption></figure>
+<figure class="memory reveal-on-scroll" style="--tilt:2deg"><img loading="lazy" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900&auto=format&fit=crop&q=85" alt="Golden sunset over a peaceful landscape"><figcaption>Golden-hour kind of magic</figcaption></figure>
+<figure class="memory reveal-on-scroll" style="--tilt:1deg"><img loading="lazy" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900&auto=format&fit=crop&q=85" alt="A field of delicate flowers"><figcaption>Little things, lovely things</figcaption></figure>
+<figure class="memory reveal-on-scroll" style="--tilt:2deg"><img loading="lazy" src="https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?w=900&auto=format&fit=crop&q=85" alt="A quiet starry night sky"><figcaption>Somewhere under the stars</figcaption></figure>
+<figure class="memory reveal-on-scroll" style="--tilt:-1deg"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop&q=85" alt="Dreamy mountain landscape in warm light"><figcaption>A world worth wandering</figcaption></figure>
+</div><p class="gallery-note reveal-on-scroll">Some views are beautiful. Some people make everything beautiful. ♡</p>
+</div></section>
+<section class="quote-section"><div class="quote-inner reveal-on-scroll"><p>“If I had to choose a favorite place in this whole wide world, it would be wherever you are.”</p><small>A thought I wanted you to keep</small></div></section>
+<section class="final-section" id="forever"><div class="final-inner reveal-on-scroll">
+<div class="kicker">One last little thing</div><div class="final-heart">♡</div><h2>Do you know?</h2>
+<p>You're more special than these little words could ever explain. And I hope this tiny corner of the internet reminds you of that.</p>
+<button class="surprise-btn" id="surpriseBtn" type="button" aria-expanded="false">There's one more thing ♡</button>
+<div class="final-reveal" id="finalReveal">If I could give you one thing in life, I'd give you the ability to see yourself through my eyes. Only then would you understand how wonderful you are. 🌷<br><br>Keep being you. That's more than enough.</div>
+</div></section>
+</main>
+<footer>Made with a little HTML and a whole lot of heart. ♡<small>For someone wonderfully special</small></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="closeLightbox" type="button" aria-label="Close photo">×</button><img id="lightboxImage" alt=""></div>
+<script>
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.getElementById('topnav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>24),{passive:true});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal-on-scroll').forEach(el=>revealObserver.observe(el));
+const petals=document.getElementById('petals');
+function makePetal(){if(reduceMotion||document.hidden)return;const p=document.createElement('span');p.className='petal';p.textContent=['✿','✧','♡','❀'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(10+Math.random()*13)+'px';p.style.animationDuration=(9+Math.random()*8)+'s';p.style.setProperty('--drift',(Math.random()*140-70)+'px');petals.appendChild(p);setTimeout(()=>p.remove(),18000)}
+if(!reduceMotion){setInterval(makePetal,1300);for(let i=0;i<5;i++)setTimeout(makePetal,i*500)}
+const letterBtn=document.getElementById('openLetter');
+letterBtn.addEventListener('click',()=>{const note=document.getElementById('letterSecret');const open=note.classList.toggle('visible');letterBtn.setAttribute('aria-expanded',String(open));letterBtn.textContent=open?'Fold the little secret ↑':'Open the little secret inside ↓';document.getElementById('letterArt').classList.toggle('opened',open)});
+document.querySelectorAll('.memory img').forEach(img=>img.addEventListener('click',()=>{const box=document.getElementById('lightbox');document.getElementById('lightboxImage').src=img.src;document.getElementById('lightboxImage').alt=img.alt;box.classList.add('show');document.getElementById('closeLightbox').focus()}));
+function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+const surpriseBtn=document.getElementById('surpriseBtn');
+surpriseBtn.addEventListener('click',()=>{const reveal=document.getElementById('finalReveal');const show=reveal.classList.toggle('show');surpriseBtn.setAttribute('aria-expanded',String(show));surpriseBtn.textContent=show?'Keep this little note ♡':"There's one more thing ♡"});
+// Optional ambient tone. Audio starts only after the visitor clicks the sound button.
+let audioCtx=null,oscillators=[],gain=null,soundOn=false;
+const musicToggle=document.getElementById('musicToggle');
+musicToggle.addEventListener('click',async()=>{try{if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();gain=audioCtx.createGain();gain.gain.value=0;gain.connect(audioCtx.destination);[261.63,329.63,392].forEach((freq,i)=>{const osc=audioCtx.createOscillator();const level=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;level.gain.value=[.035,.022,.018][i];osc.connect(level);level.connect(gain);osc.start();oscillators.push(osc)});}await audioCtx.resume();soundOn=!soundOn;gain.gain.setTargetAtTime(soundOn?.22:0,audioCtx.currentTime,.35);musicToggle.textContent=soundOn?'♫ Sound: on':'♫ Sound: off';musicToggle.setAttribute('aria-pressed',String(soundOn))}catch(e){musicToggle.textContent='Sound unavailable'}});
+</script>
+</body>
+</html>
